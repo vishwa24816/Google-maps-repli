@@ -21,6 +21,18 @@ A lightweight, Google Maps-like interactive map built with **MapLibre GL JS** an
 
 Closing the directions panel collapses it to a **Directions** pill in the same spot; click it to reopen (your From/To values are kept).
 
+## Responsive layout
+
+One stylesheet adapts the UI at three breakpoints (no separate mobile site):
+
+| Breakpoint | Layout |
+|---|---|
+| **Desktop (>1024px)** | 392px search pill, layer card top-right, 368px directions panel bottom-left above the scale bar, map controls bottom-right |
+| **Tablet (641–1024px)** | Search narrows (max 460px, keeping clear of the layer card), directions panel 348px |
+| **Mobile (≤640px)** | Search goes full-width at the top; layer thumbnails move below it and the style menu opens full-width; locate/zoom/fullscreen controls sit above the directions sheet on the right; the directions panel becomes a bottom sheet spanning the screen width, with safe-area padding for notched phones; 44px touch targets; From/To inputs use 16px text so iOS Safari doesn't auto-zoom on focus |
+
+Other mobile touches: `dvh` units so panels track the *visible* viewport as mobile browser chrome shows/hides, horizontally scrollable category chips, `max-height` + internal scrolling on short (landscape) screens, and `touch-action: manipulation` to remove tap delays. Performance: preconnects to the tile/font CDNs, `display=swap` fonts, lazy-loaded thumbnails, and the MapLibre script loads at the end of `<body>` instead of blocking the head.
+
 ## Quick start
 
 You need internet (tiles, geocoding, and routing are fetched from free public services) and a local web server:
