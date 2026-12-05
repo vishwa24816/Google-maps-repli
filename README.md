@@ -49,6 +49,8 @@ Opening `map.html` directly as a file (`file://`) also works in most browsers, b
 
 Default view: **Bangalore** `[77.5946, 12.9716]`, zoom 12.
 
+**Deploying (e.g. Vercel):** the repo root contains `index.html` (identical to `map.html`) — static hosts serve `index.html` at `/`, whereas `map.html` alone would 404 at the root URL. Import the repo on Vercel with the defaults (no build command, output directory = repo root) and it just works; every push to `main` auto-deploys.
+
 ## How to use
 
 1. **Search a place** — type in the top-left “Search Maps” box, pick a suggestion. You fly there and get a red pin with its address.
